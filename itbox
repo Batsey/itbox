@@ -2,7 +2,24 @@
 
 case "$1" in
 
-	help) echo "please use the guide" ;;
+	help) cat <<EOF 
+	itbox - set up, check and audit an Ubuntu server
+
+	Usage: itbox <command> [options]
+
+	Commands:
+  	help       Show this help screen
+  	version    Show the itbox version
+  	setup      Secure a fresh server
+  	health     Print a server health report
+  	logins     Show successful and failed logins
+
+	Exit codes:
+  	0  success
+  	1  something failed
+  	2  usage error (unknown or missing command)
+EOF
+	;;
 	version) echo "version number is 0.0" ;;
 	*) echo "no command found"
    	exit 2  ;;
