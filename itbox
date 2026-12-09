@@ -24,10 +24,19 @@ EOF
 	*)if [ -z "$1" ]
 
 	then
-		echo "please use a command" >&2
-		exit 2
+		if [ -t 2 ]
+	then
+	printf '\033[31mplease use a command\033[0m\n'>&2
+		else 
+		printf 'please use a command\n' >&2
+		fi
 	else 
-	printf '\033[31mthe command '$1' is not found, please type help to be guided\033[0m\n' >&2
-   	exit 2
-	fi  ;;
+	    if [ -t 2 ]
+	    then 
+	printf '\033[31mthe command %s is not found, please type help to be guided\033[0m\n' "$1" >&2
+	    else 
+	printf 'the command %s is not found, please type help to be guided\n' "$1" >&2
+   	fi
+	fi
+	exit 2  ;;
 esac
