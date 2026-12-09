@@ -3,18 +3,18 @@
 case "$1" in
 
 	help) cat <<EOF 
-	itbox - set up, check and audit an Ubuntu server
+itbox - set up, check and audit an Ubuntu server
 
-	Usage: itbox <command> [options]
+Usage: itbox <command> [options]
 
-	Commands:
+Commands:
   	help       Show this help screen
   	version    Show the itbox version
   	setup      Secure a fresh server
   	health     Print a server health report
   	logins     Show successful and failed logins
 
-	Exit codes:
+Exit codes:
   	0  success
   	1  something failed
   	2  usage error (unknown or missing command)
