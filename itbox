@@ -21,6 +21,13 @@ case "$1" in
 EOF
 	;;
 	version) echo "version number is 0.0" ;;
-	*) echo "no command found"
-   	exit 2  ;;
+	*)if [ -z "$1" ]
+
+	then
+		echo "please use a command" >&2
+		exit 2
+	else 
+	echo "the command $1 is not found, please type help to be guided" >&2
+   	exit 2
+	fi  ;;
 esac
