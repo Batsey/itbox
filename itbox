@@ -27,7 +27,7 @@ EOF
 		echo "please use a command" >&2
 		exit 2
 	else 
-	echo "the command $1 is not found, please type help to be guided" >&2
+	printf '\033[31mthe command '$1' is not found, please type help to be guided\033[0m\n' >&2
    	exit 2
 	fi  ;;
 esac
