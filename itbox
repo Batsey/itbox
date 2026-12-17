@@ -1,5 +1,14 @@
 #!/bin/bash 
+error(){
 
+            if [ -t 2 ]
+        then
+        printf '\033[31m%s\033[0m\n' "$1"  >&2
+                else
+                printf '%s\n' "$1" >&2
+                fi
+
+}
 case "$1" in
 
 	help) cat <<EOF 
@@ -24,12 +33,7 @@ EOF
 	*)if [ -z "$1" ]
 
 	then
-		if [ -t 2 ]
-	then
-	printf '\033[31mplease use a command\033[0m\n'>&2
-		else 
-		printf 'please use a command\n' >&2
-		fi
+		error "please use a command"
 	else 
 	    if [ -t 2 ]
 	    then 
