@@ -1,6 +1,6 @@
 #!/bin/bash 
 error(){
-
+#prints the error message 
             if [ -t 2 ]
         then
         printf '\033[31m%s\033[0m\n' "$1"  >&2
@@ -9,8 +9,29 @@ error(){
                 fi
 
 }
+
+read_config(){
+
+#prints out the configuration
+while IFS='=' read -r title contents
+
+do
+        case "$title" in
+        "#"*) continue  ;;
+        "") continue ;;
+        esac
+        echo "Title: $title ,contents: $contents"
+
+done< $1
+echo "no more lines"
+logger -t itbox "config read"
+}
+
+
 case "$1" in
 
+
+	setup) read_config ~/itbox.conf ;; 
 	help) cat <<EOF 
 itbox - set up, check and audit an Ubuntu server
 
