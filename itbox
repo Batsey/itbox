@@ -35,12 +35,7 @@ EOF
 	then
 		error "please use a command"
 	else 
-	    if [ -t 2 ]
-	    then 
-	printf '\033[31mthe command %s is not found, please type help to be guided\033[0m\n' "$1" >&2
-	    else 
-	printf 'the command %s is not found, please type help to be guided\n' "$1" >&2
-   	fi
+	    error " The command $1 is not found, please type help to be guided" 
 	fi
 	exit 2  ;;
 esac
